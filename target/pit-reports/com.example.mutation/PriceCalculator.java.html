@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>PriceCalculator.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package com.example.mutation;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * &#20385;&#26684;&#35336;&#31639;&#12463;&#12521;&#12473;&#65288;&#21106;&#24341;&#12539;&#31246;&#37329;&#12398;&#12499;&#12472;&#12493;&#12473;&#12525;&#12472;&#12483;&#12463;&#65289;&#12290;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * &#12511;&#12517;&#12540;&#12486;&#12540;&#12471;&#12519;&#12531;&#12486;&#12473;&#12488;&#12391;&#23398;&#12409;&#12427;&#12509;&#12452;&#12531;&#12488;:</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * - &#26465;&#20214;&#21542;&#23450;&#22793;&#30064; (Negate Conditionals): == &#8594; !=, &#62; &#8594; &#60;= &#12394;&#12393;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * - &#31639;&#34899;&#22793;&#30064; (Math Mutator): * &#8594; /, - &#8594; + &#12394;&#12393;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * - &#35079;&#21512;&#26465;&#20214;&#12398;&#22793;&#30064;: &#38;&#38; &#8594; ||, || &#8594; &#38;&#38; &#12394;&#12393;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public class PriceCalculator {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private static final double TAX_RATE = 0.10;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * &#20250;&#21729;&#12521;&#12531;&#12463;&#12395;&#24540;&#12376;&#12383;&#21106;&#24341;&#29575;&#12434;&#36820;&#12377;&#12290;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     *</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @param memberRank &#20250;&#21729;&#12521;&#12531;&#12463; (&#34;gold&#34;, &#34;silver&#34;, &#34;bronze&#34;, &#12381;&#12428;&#20197;&#22806;&#12399;&#19968;&#33324;)</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @return &#21106;&#24341;&#29575; (0.0 &#12316; 1.0)</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public double getDiscountRate(String memberRank) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_22'/>
+22
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_22'>1</a>
+<span>
+1. getDiscountRate : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (memberRank == null) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            return 0.0;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        return switch (memberRank.toLowerCase()) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            case &#34;gold&#34; -&#62; 0.20;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            case &#34;silver&#34; -&#62; 0.10;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            case &#34;bronze&#34; -&#62; 0.05;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            default -&#62; 0.0;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        };</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * &#21106;&#24341;&#24460;&#12398;&#20385;&#26684;&#12434;&#35336;&#31639;&#12377;&#12427;&#12290;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     *</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @param price &#20803;&#12398;&#20385;&#26684;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @param discountRate &#21106;&#24341;&#29575; (0.0 &#12316; 1.0)</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @return &#21106;&#24341;&#24460;&#12398;&#20385;&#26684;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_40'/>
+40
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_40'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public double applyDiscount(double price, double discountRate) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_41'/>
+41
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_41'>2</a>
+<span>
+1. applyDiscount : changed conditional boundary &rarr; SURVIVED<br/>
+2. applyDiscount : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (price &#60; 0) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;&#20385;&#26684;&#12399;0&#20197;&#19978;&#12391;&#12354;&#12427;&#24517;&#35201;&#12364;&#12354;&#12426;&#12414;&#12377;&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_44'/>
+44
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_44'>4</a>
+<span>
+1. applyDiscount : changed conditional boundary &rarr; KILLED<br/>
+2. applyDiscount : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+3. applyDiscount : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+4. applyDiscount : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (discountRate &#60; 0.0 || discountRate &#62; 1.0) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;&#21106;&#24341;&#29575;&#12399;0.0&#12316;1.0&#12398;&#31684;&#22258;&#12391;&#12354;&#12427;&#24517;&#35201;&#12364;&#12354;&#12426;&#12414;&#12377;&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_47'/>
+47
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_47'>3</a>
+<span>
+1. applyDiscount : Replaced double subtraction with addition &rarr; KILLED<br/>
+2. applyDiscount : Replaced double multiplication with division &rarr; KILLED<br/>
+3. applyDiscount : replaced double return with 0.0d for com/example/mutation/PriceCalculator::applyDiscount &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return price * (1.0 - discountRate);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_50'/>
+50
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_50'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * &#31246;&#36796;&#12415;&#20385;&#26684;&#12434;&#35336;&#31639;&#12377;&#12427;&#12290;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_52'/>
+52
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_52'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     *</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_53'/>
+53
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_53'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @param price &#31246;&#25244;&#12365;&#20385;&#26684;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_54'/>
+54
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_54'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @return &#31246;&#36796;&#12415;&#20385;&#26684;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_55'/>
+55
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_55'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_56'/>
+56
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_56'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public double calculateTax(double price) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_57'/>
+57
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_57'>2</a>
+<span>
+1. calculateTax : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+2. calculateTax : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (price &#60; 0) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_58'/>
+58
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_58'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;&#20385;&#26684;&#12399;0&#20197;&#19978;&#12391;&#12354;&#12427;&#24517;&#35201;&#12364;&#12354;&#12426;&#12414;&#12377;&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_59'/>
+59
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_59'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_60'/>
+60
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_60'>2</a>
+<span>
+1. calculateTax : Replaced double multiplication with division &rarr; KILLED<br/>
+2. calculateTax : replaced double return with 0.0d for com/example/mutation/PriceCalculator::calculateTax &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return price * (1.0 + TAX_RATE);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_61'/>
+61
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_61'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_62'/>
+62
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_62'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_63'/>
+63
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_63'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_64'/>
+64
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_64'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * &#21512;&#35336;&#37329;&#38989;&#12395;&#24540;&#12376;&#12383;&#36865;&#26009;&#12434;&#35336;&#31639;&#12377;&#12427;&#12290;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_65'/>
+65
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_65'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * - 5000&#20870;&#20197;&#19978;: &#36865;&#26009;&#28961;&#26009;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_66'/>
+66
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_66'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * - 3000&#20870;&#20197;&#19978;: 300&#20870;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_67'/>
+67
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_67'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * - &#12381;&#12428;&#20197;&#19979;: 500&#20870;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_68'/>
+68
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_68'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_69'/>
+69
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_69'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public int calculateShippingFee(double totalPrice) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_70'/>
+70
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_70'>2</a>
+<span>
+1. calculateShippingFee : changed conditional boundary &rarr; KILLED<br/>
+2. calculateShippingFee : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (totalPrice &#62;= 5000) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_71'/>
+71
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_71'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            return 0;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_72'/>
+72
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_72'>2</a>
+<span>
+1. calculateShippingFee : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+2. calculateShippingFee : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        } else if (totalPrice &#62;= 3000) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_73'/>
+73
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_73'>1</a>
+<span>
+1. calculateShippingFee : replaced int return with 0 for com/example/mutation/PriceCalculator::calculateShippingFee &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return 300;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_74'/>
+74
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_74'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_75'/>
+75
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_75'>1</a>
+<span>
+1. calculateShippingFee : replaced int return with 0 for com/example/mutation/PriceCalculator::calculateShippingFee &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return 500;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_76'/>
+76
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_76'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_77'/>
+77
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_77'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_78'/>
+78
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_78'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_79'/>
+79
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_79'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * &#26368;&#32066;&#30340;&#12394;&#25903;&#25173;&#12356;&#37329;&#38989;&#12434;&#35336;&#31639;&#12377;&#12427;&#12290;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_80'/>
+80
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_80'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * (&#20803;&#12398;&#20385;&#26684; - &#21106;&#24341;) &#215; &#31246;&#29575; + &#36865;&#26009;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_81'/>
+81
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_81'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_82'/>
+82
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_82'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public double calculateFinalPrice(double price, String memberRank) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_83'/>
+83
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_83'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double discountRate = getDiscountRate(memberRank);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_84'/>
+84
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_84'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double discountedPrice = applyDiscount(price, discountRate);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_85'/>
+85
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_85'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double taxIncludedPrice = calculateTax(discountedPrice);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_86'/>
+86
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_86'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        int shippingFee = calculateShippingFee(taxIncludedPrice);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_87'/>
+87
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_87'>2</a>
+<span>
+1. calculateFinalPrice : Replaced double addition with subtraction &rarr; KILLED<br/>
+2. calculateFinalPrice : replaced double return with 0.0d for com/example/mutation/PriceCalculator::calculateFinalPrice &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return taxIncludedPrice + shippingFee;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_88'/>
+88
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_88'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@77020328_89'/>
+89
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@77020328_89'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@77020328_22'>22</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@77020328_22'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getDiscountRate<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:GetDiscountRate]/[method:nullMemberRankGetsNoDiscount()]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@77020328_41'>41</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@77020328_41'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>applyDiscount<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>applyDiscount<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:ApplyDiscount]/[method:throwsForNegativePrice()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@77020328_44'>44</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@77020328_44'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>applyDiscount<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:ApplyDiscount]/[method:noDiscountReturnsOriginalPrice()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>applyDiscount<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:ApplyDiscount]/[method:throwsForInvalidDiscountRate()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</p> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>applyDiscount<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorWeakTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorWeakTest]/[method:applyDiscount_appliesDiscount()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</p> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>applyDiscount<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:ApplyDiscount]/[method:fullDiscountReturnsZero()]</span></span> changed conditional boundary &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@77020328_47'>47</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@77020328_47'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>applyDiscount<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorWeakTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorWeakTest]/[method:applyDiscount_appliesDiscount()]</span></span> Replaced double subtraction with addition &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>applyDiscount<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorWeakTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorWeakTest]/[method:applyDiscount_appliesDiscount()]</span></span> Replaced double multiplication with division &rarr; KILLED</p> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>applyDiscount<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:ApplyDiscount]/[method:noDiscountReturnsOriginalPrice()]</span></span> replaced double return with 0.0d for com/example/mutation/PriceCalculator::applyDiscount &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@77020328_57'>57</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@77020328_57'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculateTax<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateTax]/[method:throwsForNegativePrice()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculateTax<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateTax]/[method:zeroPrice()]</span></span> changed conditional boundary &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@77020328_60'>60</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@77020328_60'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculateTax<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateTax]/[method:calculates10PercentTax()]</span></span> Replaced double multiplication with division &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculateTax<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateTax]/[method:calculates10PercentTax()]</span></span> replaced double return with 0.0d for com/example/mutation/PriceCalculator::calculateTax &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@77020328_70'>70</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@77020328_70'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculateShippingFee<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:freeShippingAt5000()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculateShippingFee<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:freeShippingAbove5000()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@77020328_72'>72</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@77020328_72'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculateShippingFee<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:reducedShippingAt3000()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculateShippingFee<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:reducedShippingAt3000()]</span></span> changed conditional boundary &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@77020328_73'>73</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@77020328_73'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculateShippingFee<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:reducedShippingAt3000()]</span></span> replaced int return with 0 for com/example/mutation/PriceCalculator::calculateShippingFee &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@77020328_75'>75</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@77020328_75'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculateShippingFee<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:fullShippingAt2999()]</span></span> replaced int return with 0 for com/example/mutation/PriceCalculator::calculateShippingFee &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@77020328_87'>87</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@77020328_87'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculateFinalPrice<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateFinalPrice]/[method:regularMemberLowOrder()]</span></span> Replaced double addition with subtraction &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculateFinalPrice<br/><b>Killed by : </b>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateFinalPrice]/[method:regularMemberLowOrder()]</span></span> replaced double return with 0.0d for com/example/mutation/PriceCalculator::calculateFinalPrice &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_ELSE</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>com.example.mutation.PriceCalculatorWeakTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorWeakTest]/[method:applyDiscount_appliesDiscount()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:ApplyDiscount]/[method:noDiscountReturnsOriginalPrice()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:ApplyDiscount]/[method:applies10PercentDiscount()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:ApplyDiscount]/[method:applies20PercentDiscount()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:ApplyDiscount]/[method:fullDiscountReturnsZero()] (1 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateFinalPrice]/[method:regularMemberLowOrder()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateFinalPrice]/[method:silverMemberMidOrder()] (0 ms)</li><li>com.example.mutation.PriceCalculatorWeakTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorWeakTest]/[method:calculateFinalPrice_calculatesPrice()] (2 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateFinalPrice]/[method:goldMemberHighOrder()] (3 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:ApplyDiscount]/[method:throwsForInvalidDiscountRate()] (10 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:freeShippingAbove5000()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:reducedShippingAt3000()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:freeShippingAt5000()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:fullShippingAt2999()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:fullShippingBelow3000()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:notFreeAt4999()] (0 ms)</li><li>com.example.mutation.PriceCalculatorWeakTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorWeakTest]/[method:calculateShippingFee_returnsFee()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateShippingFee]/[method:reducedShippingAbove3000()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateTax]/[method:calculates10PercentTax()] (0 ms)</li><li>com.example.mutation.PriceCalculatorWeakTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorWeakTest]/[method:calculateTax_increasePrice()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateTax]/[method:zeroPrice()] (1 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:GetDiscountRate]/[method:nullMemberRankGetsNoDiscount()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:GetDiscountRate]/[method:regularMemberGetsNoDiscount()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:GetDiscountRate]/[method:silverMemberGets10PercentDiscount()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:GetDiscountRate]/[method:caseInsensitive()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:GetDiscountRate]/[method:bronzeMemberGets5PercentDiscount()] (0 ms)</li><li>com.example.mutation.PriceCalculatorWeakTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorWeakTest]/[method:getDiscountRate_returnsValue()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:GetDiscountRate]/[method:goldMemberGets20PercentDiscount()] (0 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:CalculateTax]/[method:throwsForNegativePrice()] (24 ms)</li><li>com.example.mutation.PriceCalculatorStrongTest.[engine:junit-jupiter]/[class:com.example.mutation.PriceCalculatorStrongTest]/[nested-class:ApplyDiscount]/[method:throwsForNegativePrice()] (1 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.8
+
+</body>
+</html>

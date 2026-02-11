@@ -38,6 +38,9 @@ All production code is in `com.example.mutation` package. Each class demonstrate
 - **PriceCalculator** — business logic with compound conditions; has two test files: `WeakTest` (intentionally poor, demonstrates anti-patterns) and `StrongTest` (improved version)
 - **PasswordValidator** — validation with multiple conditions and a `ValidationResult` record
 - **FizzBuzz** — classic example for conditional/return value mutations
+- **BookingSystem** — reservation lifecycle with state management, compound conditions (&&/||), collection operations, and void call deletion mutations
+- **BankAccount** — deposit/withdraw/transfer with transaction history; demonstrates void call deletion, increment mutations (+=, -=), and exception handling mutations
+- **DateRangeChecker** — date range overlap, business day calculation, period categorization (enum); demonstrates complex boundary condition mutations and negation mutations
 
 ## Key Design Decisions
 

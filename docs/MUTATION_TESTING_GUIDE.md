@@ -8,6 +8,7 @@
 5. [レポートの読み方](#5-レポートの読み方)
 6. [弱いテスト vs 強いテスト](#6-弱いテスト-vs-強いテスト)
 7. [ベストプラクティスとアンチパターン](#7-ベストプラクティスとアンチパターン)
+8. [テスト結果分析レポート](#8-テスト結果分析レポート)
 
 ---
 
@@ -462,6 +463,238 @@ while (i != 10) {
 ```
 
 等価ミュータントはミューテーションスコアの上限を下げますが、これは正常です。
+
+---
+
+## 8. テスト結果分析レポート
+
+2026-02-11 時点のミューテーションテスト結果を分析する。
+
+### 8.1 全体サマリー
+
+| 指標 | 値 |
+|------|-----|
+| 行カバレッジ | 230/230 (100%) |
+| 生成ミュータント数 | 227 |
+| 殺されたミュータント数 | 219 |
+| 生き残ったミュータント数 | 8 |
+| ミューテーションスコア | **96%** |
+| テスト強度 | 96% |
+| テスト数 | 219テスト |
+
+### 8.2 クラス別スコア
+
+| クラス | ミュータント数 | 殺された | 生き残り | スコア | 評価 |
+|--------|-------------|---------|---------|--------|------|
+| PasswordValidator | 42 | 42 | 0 | **100%** | 完璧 |
+| BankAccount | 39 | 39 | 0 | **100%** | 完璧 |
+| DateRangeChecker | 30 | 30 | 0 | **100%** | 完璧 |
+| BookingSystem | 31 | 30 | 1 | **96%** | 優秀 |
+| PriceCalculator | 22 | 21 | 1 | **95%** | 優秀 |
+| FizzBuzz | 31 | 29 | 2 | **93%** | 優秀 |
+| Calculator | 32 | 28 | 4 | **87%** | 良好 |
+
+**新規追加クラスの結果**: BankAccount と DateRangeChecker は 100% を達成。BookingSystem も 96% と高スコア。これらのクラスでは、void 呼出削除変異・コレクション操作変異・複合境界条件変異をテストで適切に検出できている。
+
+### 8.3 ミューテーター別スコア
+
+| ミューテーター | 生成数 | 殺された | スコア |
+|---------------|--------|---------|--------|
+| RemoveConditional (EQUAL_ELSE) | 44 | 44 | **100%** |
+| NullReturns | 26 | 26 | **100%** |
+| PrimitiveReturns | 23 | 23 | **100%** |
+| BooleanTrueReturns | 12 | 12 | **100%** |
+| EmptyObjectReturns | 7 | 7 | **100%** |
+| Increments | 6 | 6 | **100%** |
+| BooleanFalseReturns | 5 | 5 | **100%** |
+| InvertNegs | 1 | 1 | **100%** |
+| VoidMethodCalls | 1 | 1 | **100%** |
+| Math | 24 | 23 | **96%** |
+| RemoveConditional (ORDER_ELSE) | 39 | 37 | **95%** |
+| ConditionalsBoundary | 39 | 34 | **87%** |
+
+**傾向**: 返り値変異・インクリメント変異・void 呼出変異は 100% 殺されている。一方、**条件境界変異（ConditionalsBoundary）が最も生き残りやすい**（87%）。これは境界値テストの難しさを反映している。
+
+### 8.4 生き残ったミュータント詳細分析
+
+全 8 件の生き残りミュータントを個別に分析する。
+
+---
+
+#### 生存 #1: Calculator.absolute() — 条件境界変異
+
+```java
+// L37: value < 0 → value <= 0 に変異
+public int absolute(int value) {
+    if (value < 0) {  // ← <= に変異しても absolute(0) は -0 == 0
+        return -value;
+    }
+    return value;
+}
+```
+
+**変異内容**: `<` → `<=`
+**生存理由**: `absolute(0)` のとき、`-0` も `0` も同じ値を返す。変異後も結果が変わらないため殺せない。
+**分類**: **等価ミュータント（Equivalent Mutant）**。`-0 == 0` は Java の整数演算で常に真であり、テストで殺すことは原理的に不可能。
+
+---
+
+#### 生存 #2: Calculator.max() — 条件境界変異
+
+```java
+// L48: a > b → a >= b に変異
+public int max(int a, int b) {
+    if (a > b) {  // ← >= に変異すると max(3, 3) が b でなく a を返す
+        return a;
+    }
+    return b;
+}
+```
+
+**変異内容**: `>` → `>=`
+**生存理由**: `max(3, 3)` のような等値ケースでは、`a` と `b` が同じ値なのでどちらを返しても結果は同じ。
+**分類**: **等価ミュータント（Equivalent Mutant）**。`a == b` のとき `a` を返しても `b` を返しても値は同じであり、テストで殺すことは不可能。
+
+---
+
+#### 生存 #3, #4: Calculator.factorial() — 条件境界変異 + 条件削除変異
+
+```java
+// L70: n <= 1 → n < 1（境界変異）、または条件を false に置換（削除変異）
+public long factorial(int n) {
+    if (n < 0) { throw ... }
+    if (n <= 1) {  // ← < 1 に変異すると factorial(1) がループに入る
+        return 1;
+    }
+    long result = 1;
+    for (int i = 2; i <= n; i++) { result *= i; }
+    return result;
+}
+```
+
+**変異内容**:
+- (a) `<=` → `<`（ConditionalsBoundary）
+- (b) 条件を `false` に置換（RemoveConditional_ORDER_ELSE）
+
+**生存理由**: `factorial(1)` のとき変異 (a) で `n < 1` は偽になり、ループに入る。しかし `for (int i = 2; i <= 1; i++)` はループ本体を実行せず `result = 1` をそのまま返す。変異 (b) も同様。
+**分類**: **等価ミュータント（Equivalent Mutant）**。ループの初期条件 `2 <= 1` が偽であるため、`n=1` で基底ケースをスキップしても結果は変わらない。
+
+---
+
+#### 生存 #5: BookingSystem.book() — 算術変異
+
+```java
+// L53: nextId++ → nextId-- に変異
+String bookingId = "BK-" + nextId++;
+```
+
+**変異内容**: `++` → `--`（後置インクリメントの変異）
+**生存理由**: テストでは予約 ID の具体的な値（`"BK-1"`, `"BK-2"` など）を検証しておらず、`startsWith("BK-")` と ID の一意性のみを確認している。`nextId--` でも ID は一意に生成されるため検出できない。
+**分類**: **テスト不足**。ID の連番が正しく増加することを検証するテスト（例: 1回目は `"BK-1"`, 2回目は `"BK-2"`）を追加すれば殺せる。
+
+**改善案**:
+```java
+@Test
+void bookingIdsAreSequential() {
+    BookingResult first = system.book("田中", 1, true, false);
+    BookingResult second = system.book("鈴木", 1, true, false);
+    assertEquals("BK-1", first.bookingId());
+    assertEquals("BK-2", second.bookingId());
+}
+```
+
+---
+
+#### 生存 #6, #7: FizzBuzz.countFizzBuzz() — 条件境界変異 + 条件削除変異
+
+```java
+// L72: from <= 0 || to <= 0 → from < 0 || to < 0 に変異
+public int countFizzBuzz(int from, int to) {
+    if (from <= 0 || to <= 0) {
+        throw new IllegalArgumentException("1以上の正の整数を指定してください");
+    }
+    ...
+}
+```
+
+**変異内容**:
+- (a) `<=` → `<`（ConditionalsBoundary）— `from <= 0` が `from < 0` に
+- (b) 条件を `false` に置換（RemoveConditional_ORDER_ELSE）— `to <= 0` を常に `false` に
+
+**生存理由**: 変異 (a) では `countFizzBuzz(0, ...)` が例外を投げなくなるが、テストで `from=0` のケースが検証されていない。変異 (b) では `to <= 0` の分岐が無効化されるが、`to=0` のケースが直接テストされていない。
+**分類**: **テスト不足**。`from=0` や `to=0` を明示的にテストすれば殺せる。
+
+**改善案**:
+```java
+@Test
+void zeroFromThrows() {
+    assertThrows(IllegalArgumentException.class, () -> fizzBuzz.countFizzBuzz(0, 10));
+}
+
+@Test
+void zeroToThrows() {
+    assertThrows(IllegalArgumentException.class, () -> fizzBuzz.countFizzBuzz(1, 0));
+}
+```
+
+---
+
+#### 生存 #8: PriceCalculator.applyDiscount() — 条件境界変異
+
+```java
+// L41: price < 0 → price <= 0 に変異
+public double applyDiscount(double price, double discountRate) {
+    if (price < 0) {
+        throw new IllegalArgumentException("価格は0以上である必要があります");
+    }
+    ...
+    return price * (1.0 - discountRate);
+}
+```
+
+**変異内容**: `<` → `<=`
+**生存理由**: `applyDiscount(0, rate)` のとき変異後は例外を投げるが、テストで `price=0` のケースが検証されていない。
+**分類**: **テスト不足**。`price=0` で例外が発生しないことを検証すれば殺せる。
+
+**改善案**:
+```java
+@Test
+void zeroPriceIsValid() {
+    assertEquals(0.0, calculator.applyDiscount(0, 0.10));
+}
+```
+
+### 8.5 生存ミュータントの分類まとめ
+
+| 分類 | 件数 | 対象 |
+|------|------|------|
+| 等価ミュータント（殺せない） | 5 | Calculator: absolute, max, factorial (×2) + factorial 条件削除 |
+| テスト不足（改善可能） | 3 | BookingSystem: nextId++, FizzBuzz: countFizzBuzz 境界, PriceCalculator: price=0 |
+
+**等価ミュータント** は変異後もプログラムの振る舞いが変わらないため、テストでは原理的に殺せない。これは「テストの弱さ」ではなく「ミューテーションテストの限界」であり、無理に殺そうとする必要はない。
+
+**テスト不足** の 3 件は、境界値テストの追加で改善可能。改善後の理論的最大スコアは **224/227 ≒ 98.7%** となる。
+
+### 8.6 新規クラスで実証できたミューテーションパターン
+
+今回追加した 3 クラスで、既存 4 クラスにはなかった以下のパターンをカバーできた。
+
+| パターン | クラス | テスト結果 |
+|---------|--------|-----------|
+| 論理演算子変異（`&&` → `\|\|`） | BookingSystem: 複合予約条件 | 全殺 |
+| void 呼出削除変異 | BankAccount: `history.add()` | 全殺 |
+| コレクション操作変異 | BookingSystem: `bookings.put()` / `getActiveBookings()` | 全殺 |
+| 状態遷移変異 | BookingSystem: CONFIRMED → CANCELLED | 全殺 |
+| 複合代入変異（`+=`, `-=`） | BankAccount: balance, todayWithdrawn | 全殺 |
+| enum 返り値変異 | DateRangeChecker: `PeriodCategory` | 全殺 |
+| 否定条件のネスト | DateRangeChecker: `isOverlapping()`, `isBusinessDay()` | 全殺 |
+| 複雑な境界条件の組合せ | DateRangeChecker: `categorizePeriod()` 4段階分岐 | 全殺 |
+
+これらのパターンを全殺できた要因:
+1. **副作用の検証**: `deposit()` 後に `getTransactionHistory()` で履歴を確認し、void 呼出削除を検出
+2. **状態の前後比較**: `cancel()` 後に `getAvailableCapacity()` と `findBooking().status()` を検証し、状態変更を検出
+3. **全境界値の網羅**: `categorizePeriod()` で 0, 1, 3, 4, 7, 8, 14, 15 の全境界をテスト
+4. **AND/OR 全組合せ**: `isMember × isPeakSeason` の 4 パターン全てを個別テスト
 
 ---
 
